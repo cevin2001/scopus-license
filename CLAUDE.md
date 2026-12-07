@@ -18,7 +18,7 @@ A single static landing page (Indonesian-language) marketing licensed Scopus acc
 
 Hosted on **Cloudflare Pages** (free plan), connected to the GitHub repo: every push to `main` deploys automatically, with no build command and `/` as the output directory. The repo root is the site root, so every tracked file is published.
 
-- [_headers](_headers): security headers, plus cache rules. Images are cached for a year as `immutable`, so give a changed image a new filename instead of overwriting it. CSS/JS are cached for one day because their filenames are not fingerprinted.
+- [_headers](_headers): security headers, plus cache rules. Images are cached for a year as `immutable`, so give a changed image a new filename instead of overwriting it. CSS/JS are revalidated on every load because their filenames are not fingerprinted.
 - [_redirects](_redirects): path redirects, such as hiding `CLAUDE.md`. Redirecting `www` to the bare domain is a domain-level redirect that Pages `_redirects` cannot do, so it lives in a Redirect Rule in the Cloudflare dashboard.
 
 ## Running / previewing
