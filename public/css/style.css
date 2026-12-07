@@ -26,6 +26,7 @@
     "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --rail: 148px;
+  --shopee: #ee4d2d;
   --gutter: clamp(20px, 5vw, 56px);
   --maxw: 1140px;
   --r: 14px;
@@ -323,6 +324,12 @@ h3 {
   border-color: var(--blue);
   background: var(--mist);
 }
+.btn--shopee {
+  color: var(--shopee);
+}
+.btn--shopee:hover {
+  border-color: var(--shopee);
+}
 .btn--ink {
   background: var(--harbour);
   color: var(--white);
@@ -556,6 +563,25 @@ h3 {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 34px;
+}
+/* keep "Lihat paket" and Shopee side by side on phones */
+@media (max-width: 520px) {
+  .hero__actions {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px 8px;
+  }
+  .hero__actions .btn {
+    padding: 0 10px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+  .hero__actions .btn__arrow {
+    display: none;
+  }
+  .hero__actions .btn:last-child {
+    grid-column: 1 / -1;
+  }
 }
 .hero__facts {
   display: flex;
